@@ -30,7 +30,38 @@ document.addEventListener('DOMContentLoaded', () => {
   initSocialLinks();
   initBotpressLoader();
   initBotpressLiveAgentNudge();
+  initNoHardSellBadge();
 });
+
+/* ----- Sticky "No Hard Sell Policy" seal, shown once the visitor scrolls ----- */
+function initNoHardSellBadge() {
+  if (document.querySelector('.nhs-badge')) return;
+  const badge = document.createElement('a');
+  badge.className = 'nhs-badge';
+  badge.href = 'about.html';
+  badge.setAttribute('aria-label', 'No Hard Sell Policy: honest advice, you decide. Read our Anti-Pressure Promise');
+  badge.innerHTML = `
+    <svg class="nhs-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="nhsRingPath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+      <text><textPath href="#nhsRingPath" textLength="236" lengthAdjust="spacing">NO HARD SELL &#183; POLICY &#183; NO HARD SELL &#183; POLICY &#183;</textPath></text>
+    </svg>
+    <span class="nhs-core" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span>
+    <span class="nhs-tip" aria-hidden="true">Honest advice. <br />You decide.</span>`;
+  document.body.appendChild(badge);
+
+  let ticking = false;
+  const update = () => {
+    badge.classList.toggle('is-visible', window.scrollY > 320);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+  update();
+}
 
 /* ----- Custom copy for Chinese browser/page translation ----- */
 function initCustomChineseCopy() {
