@@ -1710,6 +1710,13 @@ body.menu-open .navbar {
 }
 /* ---------- Testimonials ---------- */
 .testimonials { background: var(--cream-2); }
+.trustpilot-badge {
+  display: block;
+  width: clamp(120px, 14vw, 170px);
+  height: auto;
+  margin: 1rem auto 0;
+}
+.stage-motion .trustpilot-badge { width: clamp(96px, 16vh, 150px); margin-top: clamp(0.4rem, 1.5vh, 1rem); }
 .testimonial-track {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
